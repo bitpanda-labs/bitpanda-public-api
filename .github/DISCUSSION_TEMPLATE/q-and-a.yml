@@ -1,0 +1,32 @@
+title: "[Q&A] "
+labels:
+  - question
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask anything about the Bitpanda Public API or MCP server.
+        Check existing discussions first — your question may already be answered.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      placeholder: What are you trying to do, and where are you stuck?
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried?
+      placeholder: Paste relevant code, curl commands, or prompts. Remove API keys before posting.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - REST API
+        - MCP server
+        - Authentication
+        - Other
+    validations:
+      required: true
