@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report unexpected or incorrect API behaviour
+about: Report unexpected or incorrect REST API behaviour
 title: "[Bug] "
 labels: bug
 assignees: ''
@@ -16,10 +16,10 @@ assignees: ''
 
 ## How to reproduce
 
-<!-- Minimal steps or request to trigger the bug. Remove your API key before pasting. -->
+<!-- Minimal request to trigger the bug. Remove your API key before pasting. -->
 
 ```
-# Example (curl, SDK call, MCP prompt, etc.)
+# Example (curl, Python, etc.)
 ```
 
 ## Response received
@@ -32,8 +32,7 @@ assignees: ''
 
 ## Environment
 
-- API type: <!-- REST API / MCP server -->
-- Client / SDK: <!-- e.g. curl, Python requests, Claude Desktop -->
+- Client / SDK: <!-- e.g. curl, Python requests -->
 - Date/time of the issue (UTC): 
 
 ## Additional context
