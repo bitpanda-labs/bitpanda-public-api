@@ -1,0 +1,32 @@
+title: "[Show & Tell] "
+labels:
+  - show-and-tell
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Built something with the Bitpanda API or MCP server? Share it here!
+  - type: textarea
+    id: what
+    attributes:
+      label: What did you build?
+      placeholder: Describe your project — what it does, how you use the API or MCP tools.
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      placeholder: GitHub repo, blog post, demo video, etc.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Project type
+      options:
+        - App / tool
+        - AI agent / workflow
+        - Script / automation
+        - Tutorial / blog post
+        - Other
+    validations:
+      required: true
