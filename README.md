@@ -72,7 +72,6 @@ Once connected, you can ask:
 - *"What's the current price of Bitcoin?"*
 - *"Show my portfolio performance over the last month."*
 - *"What earn products are available for ETH and what APR do they offer?"*
-- *"Buy €50 of SOL at the best available price."*
 
 See [docs/mcp-tools.md](./docs/mcp-tools.md) for the complete tool catalog with parameters and [examples/mcp-prompts.md](./examples/mcp-prompts.md) for ready-to-use prompt examples.
 
