@@ -30,6 +30,7 @@ Ready-to-use prompts for AI assistants connected to the Bitpanda MCP server.
 
 **Performance**
 > "How has my portfolio performed over the last month?"
+>
 > "Show me my portfolio performance chart for the past year."
 
 **Specific asset**
@@ -37,7 +38,9 @@ Ready-to-use prompts for AI assistants connected to the Bitpanda MCP server.
 
 **Transaction history**
 > "Show my last 10 operations."
+>
 > "What trades did I make in May 2025?"
+>
 > "Show all my ETH transactions from the past 3 months."
 
 ---
@@ -46,11 +49,14 @@ Ready-to-use prompts for AI assistants connected to the Bitpanda MCP server.
 
 **Explore earn products**
 > "What earn products are available for ETH and what APR do they offer?"
+>
 > "Show me all flexible staking options."
+>
 > "Which assets have the highest staking APR right now?"
 
 **Stake**
 > "I want to stake 1 ETH. What earn configurations are available?"
+>
 > "Stake 0.5 ETH using the flexible staking product."
 
 **Unstake**
@@ -58,11 +64,37 @@ Ready-to-use prompts for AI assistants connected to the Bitpanda MCP server.
 
 ---
 
+## Cards
+
+**Card overview**
+> "Show my Bitpanda Cards and their status."
+>
+> "Which assets pay for my card payments?"
+
+**Card transactions**
+> "Show my card transactions from last month."
+>
+> "List my card payments over €50 at Amazon."
+>
+> "How much cashback did I earn on card payments this month?"
+
+**Transaction details**
+> "Show the details of my last card transaction, including fees and the conversion rate."
+
+**Change funding assets**
+> "Use BTC as the main funding asset for my card."
+>
+> "Remove the fallback funding asset from my card."
+
+---
+
 ## Trading
 
 **Get a quote**
 > "Get me a quote to buy €100 of Bitcoin."
+>
 > "What would it cost to buy 0.01 BTC right now?"
+>
 > "Get a quote to sell 0.1 ETH."
 
 **Execute a trade (two-step)**
