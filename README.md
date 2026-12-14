@@ -77,20 +77,6 @@ See [MCP Tools](https://docs.public.bitpanda.com/mcp-tools) for the complete too
 
 ---
 
-## Repository layout
-
-```
-README.md                         # This file
-examples/
-  mcp-prompts.md                  # Example AI assistant prompts
-  rest-api.md                     # Example REST API calls
-.github/
-  ISSUE_TEMPLATE/                 # Bug, feature, and MCP feedback templates
-  DISCUSSION_TEMPLATE/            # Discussion category templates
-```
-
----
-
 ## Getting help
 
 | Channel | Use for |
