@@ -13,26 +13,26 @@ export API_KEY="<your-api-key>"
 
 **List assets (first page)**
 ```bash
-curl "$BASE_URL/assets" \
+curl "$BASE_URL/v1/assets" \
   -H "x-api-key: $API_KEY"
 ```
 
 **Filter by symbol**
 ```bash
-curl "$BASE_URL/assets?symbol=BTC" \
+curl "$BASE_URL/v1/assets?symbol=BTC" \
   -H "x-api-key: $API_KEY"
 ```
 
 **Paginate**
 ```bash
-# Pass the `cursor` value from the previous response
-curl "$BASE_URL/assets?cursor=<cursor>&pageSize=50" \
+# Pass the `next_cursor` value from the previous response
+curl "$BASE_URL/v1/assets?cursor=<next_cursor>&page_size=50" \
   -H "x-api-key: $API_KEY"
 ```
 
 **Get current price**
 ```bash
-curl "$BASE_URL/assets/<asset-id>/ticker" \
+curl "$BASE_URL/v1/tickers/<asset-id>" \
   -H "x-api-key: $API_KEY"
 ```
 
@@ -42,25 +42,25 @@ curl "$BASE_URL/assets/<asset-id>/ticker" \
 
 **Holdings (EUR valuation)**
 ```bash
-curl "$BASE_URL/portfolio/holdings" \
+curl "$BASE_URL/v1/portfolio" \
   -H "x-api-key: $API_KEY"
 ```
 
 **Holdings valued in a different currency**
 ```bash
-curl "$BASE_URL/portfolio/holdings?equivalentCurrencyId=<currency-uuid>" \
+curl "$BASE_URL/v1/portfolio?equivalent_currency_id=<currency-uuid>" \
   -H "x-api-key: $API_KEY"
 ```
 
 **Performance over the last month**
 ```bash
-curl "$BASE_URL/portfolio/history?timeframe=MONTH" \
+curl "$BASE_URL/v1/portfolio-history?timeframe=MONTH" \
   -H "x-api-key: $API_KEY"
 ```
 
 **Operation history with date filter**
 ```bash
-curl "$BASE_URL/operations?from=2025-01-01T00:00:00Z&to=2025-03-31T23:59:59Z" \
+curl "$BASE_URL/v1/operations?from=2025-01-01T00:00:00Z&to=2025-03-31T23:59:59Z" \
   -H "x-api-key: $API_KEY"
 ```
 
@@ -70,35 +70,35 @@ curl "$BASE_URL/operations?from=2025-01-01T00:00:00Z&to=2025-03-31T23:59:59Z" \
 
 **List all flexible earn products**
 ```bash
-curl "$BASE_URL/earn/configs?type=FLEXIBLE" \
+curl "$BASE_URL/v1/earn/configs?type=FLEXIBLE" \
   -H "x-api-key: $API_KEY"
 ```
 
 **List staking products for a specific asset**
 ```bash
-curl "$BASE_URL/earn/configs?assetId=<asset-uuid>&mode=STAKING_EARN" \
+curl "$BASE_URL/v1/earn/configs?asset_id=<asset-uuid>&mode=STAKING_EARN" \
   -H "x-api-key: $API_KEY"
 ```
 
 **Stake**
 ```bash
-curl -X POST "$BASE_URL/earn/stake" \
+curl -X POST "$BASE_URL/v1/earn/actions/STAKE" \
   -H "x-api-key: $API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "configId": "<earn-config-uuid>",
-    "assetAmount": "0.5"
+    "config_id": "<earn-config-uuid>",
+    "asset_amount": 0.5
   }'
 ```
 
 **Unstake**
 ```bash
-curl -X POST "$BASE_URL/earn/unstake" \
+curl -X POST "$BASE_URL/v1/earn/actions/UNSTAKE" \
   -H "x-api-key: $API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "configId": "<earn-config-uuid>",
-    "assetAmount": "0.5"
+    "config_id": "<earn-config-uuid>",
+    "asset_amount": 0.5
   }'
 ```
 
@@ -108,12 +108,12 @@ curl -X POST "$BASE_URL/earn/unstake" \
 
 **Request a quote — buy €100 of BTC**
 ```bash
-curl -X POST "$BASE_URL/rfq/quotes" \
+curl -X POST "$BASE_URL/v1/quotes" \
   -H "x-api-key: $API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "assetId": "<btc-asset-uuid>",
-    "currencyId": "<eur-currency-uuid>",
+    "asset_id": "<btc-asset-uuid>",
+    "currency_id": "<eur-currency-uuid>",
     "side": "BUY",
     "notional": "100"
   }'
@@ -121,12 +121,12 @@ curl -X POST "$BASE_URL/rfq/quotes" \
 
 **Request a quote — sell 0.01 BTC**
 ```bash
-curl -X POST "$BASE_URL/rfq/quotes" \
+curl -X POST "$BASE_URL/v1/quotes" \
   -H "x-api-key: $API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "assetId": "<btc-asset-uuid>",
-    "currencyId": "<eur-currency-uuid>",
+    "asset_id": "<btc-asset-uuid>",
+    "currency_id": "<eur-currency-uuid>",
     "side": "SELL",
     "quantity": "0.01"
   }'
@@ -134,7 +134,7 @@ curl -X POST "$BASE_URL/rfq/quotes" \
 
 **Accept a quote**
 ```bash
-curl -X POST "$BASE_URL/rfq/quotes/<quote-uuid>/accept" \
+curl -X POST "$BASE_URL/v1/quotes/<quote-uuid>/accept" \
   -H "x-api-key: $API_KEY"
 ```
 
@@ -154,15 +154,15 @@ session = requests.Session()
 session.headers.update({"x-api-key": API_KEY})
 
 # Find BTC asset ID
-assets = session.get(f"{BASE_URL}/assets", params={"symbol": "BTC"}).json()
+assets = session.get(f"{BASE_URL}/v1/assets", params={"symbol": "BTC"}).json()
 btc_id = assets["data"][0]["id"]
 
 # Get current price
-ticker = session.get(f"{BASE_URL}/assets/{btc_id}/ticker").json()
-print(f"BTC price: {ticker['price']} {ticker['currency']}")
+ticker = session.get(f"{BASE_URL}/v1/tickers/{btc_id}").json()
+print(f"BTC price: {ticker['data']['price']} EUR")
 
 # Get portfolio holdings
-holdings = session.get(f"{BASE_URL}/portfolio/holdings").json()
-for h in holdings:
+holdings = session.get(f"{BASE_URL}/v1/portfolio").json()
+for h in holdings["data"]:
     print(h)
 ```

@@ -2,7 +2,7 @@
 
 Community hub for the **Bitpanda Public API** and **MCP server** — the place for bug reports, feature requests, questions, and release announcements.
 
-> **Docs:** [MCP Tools](./docs/mcp-tools.md) · [OpenAPI Spec](./docs/openapi.yaml) · [Changelog](./CHANGELOG.md)
+> **Docs:** [docs.public.bitpanda.com](https://docs.public.bitpanda.com/overview) · [REST API](https://docs.public.bitpanda.com/api-getting-started) · [MCP Tools](https://docs.public.bitpanda.com/mcp-tools) · [Changelog](https://docs.public.bitpanda.com/changelog)
 
 ## What is this repository?
 
@@ -31,19 +31,19 @@ BASE_URL="https://api.public.bitpanda.com"
 API_KEY="<your-api-key>"
 
 # List tradeable assets
-curl "$BASE_URL/assets" \
+curl "$BASE_URL/v1/assets" \
   -H "x-api-key: $API_KEY"
 
 # Current price for a specific asset
-curl "$BASE_URL/assets/<asset-id>/ticker" \
+curl "$BASE_URL/v1/tickers/<asset-id>" \
   -H "x-api-key: $API_KEY"
 
 # Your portfolio holdings (valued in EUR by default)
-curl "$BASE_URL/portfolio/holdings" \
+curl "$BASE_URL/v1/portfolio" \
   -H "x-api-key: $API_KEY"
 ```
 
-See [docs/openapi.yaml](./docs/openapi.yaml) for the full endpoint reference.
+See the [REST API documentation](https://docs.public.bitpanda.com/api-getting-started) for the full endpoint reference.
 
 ---
 
@@ -73,25 +73,7 @@ Once connected, you can ask:
 - *"Show my portfolio performance over the last month."*
 - *"What earn products are available for ETH and what APR do they offer?"*
 
-See [docs/mcp-tools.md](./docs/mcp-tools.md) for the complete tool catalog with parameters and [examples/mcp-prompts.md](./examples/mcp-prompts.md) for ready-to-use prompt examples.
-
----
-
-## Repository layout
-
-```
-README.md                         # This file
-CHANGELOG.md                      # Updated on each production deploy
-docs/
-  openapi.yaml                    # Public OpenAPI spec
-  mcp-tools.md                    # MCP tool catalog
-examples/
-  mcp-prompts.md                  # Example AI assistant prompts
-  rest-api.md                     # Example REST API calls
-.github/
-  ISSUE_TEMPLATE/                 # Bug, feature, and MCP feedback templates
-  DISCUSSION_TEMPLATE/            # Discussion category templates
-```
+See [MCP Tools](https://docs.public.bitpanda.com/mcp-tools) for the complete tool catalog with parameters and [examples/mcp-prompts.md](./examples/mcp-prompts.md) for ready-to-use prompt examples.
 
 ---
 
